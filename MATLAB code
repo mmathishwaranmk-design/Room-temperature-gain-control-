@@ -1,0 +1,17 @@
+clc;
+clear;
+close all;
+num = 1;
+den = [10 1];
+plant = tf(num, den);
+Kp = 5; 
+Ki = 1; 
+Kd = 0.5; 
+controller = pid(Kp, Ki, Kd);
+sys_cl = feedback(controller * plant, 1);
+figure;
+step(sys_cl);
+grid on;
+title('Room Temperature Gain Control using PID');
+xlabel('Time (seconds)');
+ylabel('Temperature Response');
